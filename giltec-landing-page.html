@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giltech Locações | Locação de Geradores para Obras</title>
+  <meta name="description" content="Locação de geradores de pequeno, médio e grande porte para obras no Rio de Janeiro. 15 anos de experiência, entrega rápida e suporte técnico 24h.">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Reset e Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #FFD500;
+      --primary-light: rgba(255, 213, 0, 0.1);
+      --primary-dark: #FFE033;
+      --secondary: #222730;
+      --secondary-light: rgba(34, 39, 48, 0.1);
+      --background: #ffffff;
+      --foreground: #222730;
+      --muted: #6D7175;
+      --muted-bg: #ECEDEE;
+      --border: #e0e3ed;
+      --card: #ffffff;
+      --shadow-card: 0 4px 20px -4px rgba(34, 39, 48, 0.1);
+      --shadow-elevated: 0 20px 40px -12px rgba(34, 39, 48, 0.15);
+      --radius: 0.625rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      border-radius: var(--radius);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-lg {
+      height: 3.5rem;
+      padding: 0 2rem;
+      font-size: 1.125rem;
+    }
+
+    .btn-sm {
+      height: 2.25rem;
+      padding: 0 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--secondary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: var(--secondary);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-dark {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: rgba(34, 39, 48, 0.85);
+      color: #fff;
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-block {
+      width: 100%;
+      text-align: center;
+      height: 3rem;
+      padding: 0 1.25rem;
+      font-size: 1rem;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(8, 31, 69, 0.95);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+      overflow: visible;
+    }
+
+    .header-logo {
+      display: block;
+      line-height: 0;
+    }
+
+    .header-logo img {
+      height: 5rem;
+      width: auto;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      background: var(--primary);
+      color: var(--secondary);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border-radius: var(--radius);
+      transition: background 0.3s;
+    }
+
+    .header-cta:hover {
+      background: var(--primary-dark);
+      color: var(--secondary);
+    }
+
+    .header-cta-text {
+      display: none;
+    }
+
+    .mob-btn {
+      display: block;
+      color: #fff;
+      padding: 0.25rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      line-height: 0;
+    }
+
+    .mob-mn {
+      display: none;
+      background: var(--secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+    }
+
+    .mob-mn.open {
+      display: block;
+    }
+
+    .mob-mn .container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mob-mn a {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s;
+    }
+
+    .mob-mn a:hover {
+      color: var(--primary);
+    }
+
+    .mob-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--primary);
+      color: var(--secondary);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: var(--radius);
+      transition: background 0.3s;
+    }
+
+    .mob-cta:hover {
+      background: var(--primary-dark);
+      color: var(--secondary);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--secondary);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(34,39,48,0.95), rgba(34,39,48,0.80), rgba(34,39,48,0.40));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding-top: 7rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero-inner {
+      max-width: 42rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.375rem 1rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--primary);
+      color: var(--secondary);
+      border-radius: var(--radius);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 0.9;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-description {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2.5rem;
+      max-width: 32rem;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Services / Generators Section */
+    .generators {
+      padding: 5rem 0;
+      background: var(--secondary);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .generators .section-title {
+      color: #fff;
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .gen-card {
+      background: var(--secondary);
+      padding: 2rem;
+      border-radius: 0.375rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.3s;
+    }
+
+    .gen-card:hover {
+      border-color: rgba(255, 213, 0, 0.5);
+    }
+
+    .gen-card h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .kva-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .kva-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+    }
+
+    .kva-tag svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      color: var(--primary);
+    }
+
+    /* Brands */
+    .brands-section {
+      text-align: center;
+    }
+
+    .brands-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--secondary);
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.375rem;
+    }
+
+    .brand-box img {
+      object-fit: contain;
+      height: 2.5rem;
+      width: auto;
+    }
+
+    .brand-box.brand-lg img {
+      height: 4rem;
+    }
+
+    /* About Section */
+    .about {
+      padding: 5rem 0;
+      background: var(--background);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: 2.25rem;
+      color: var(--secondary);
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .about-text strong {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      padding: 1.5rem;
+      background: var(--secondary);
+      border-radius: 0.375rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .stat-card svg {
+      width: 2rem;
+      height: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .stat-val {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 1.875rem;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 0.25rem;
+    }
+
+    /* Benefits Section */
+    .benefits {
+      padding: 5rem 0;
+      background: var(--background);
+    }
+
+    .benefits .section-title {
+      color: var(--secondary);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .benefit-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-radius: 0.375rem;
+      transition: background 0.3s;
+    }
+
+    .benefit-card:hover {
+      background: var(--muted-bg);
+    }
+
+    .benefit-icon {
+      display: flex;
+      flex-shrink: 0;
+      width: 3rem;
+      height: 3rem;
+      background: var(--primary);
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+    }
+
+    .benefit-icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--secondary);
+    }
+
+    .benefit-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: normal;
+      line-height: 1.4;
+    }
+
+    .benefit-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 5rem 0;
+      background: var(--primary);
+    }
+
+    .cta-inner {
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.25rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .cta-description {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      color: rgba(34, 39, 48, 0.8);
+      margin-bottom: 2.5rem;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: #081F45;
+      color: #fff;
+      padding: 4rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      display: block;
+      line-height: 0;
+    }
+
+    .footer-logo img {
+      height: 5rem;
+      width: auto;
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    .footer h4 {
+      font-size: 1.125rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s;
+    }
+
+    .footer-link:hover {
+      color: var(--primary);
+    }
+
+    .footer-link svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .footer-addr {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      transition: color 0.3s;
+    }
+
+    .footer-addr:hover {
+      color: var(--primary);
+    }
+
+    .footer-addr svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--primary);
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      .hero-buttons { flex-direction: row; }
+      .cta-buttons { flex-direction: row; }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-cta-text { display: inline; }
+    }
+
+    @media (min-width: 768px) {
+      .nav { display: flex; }
+      .mob-btn { display: none; }
+      .mob-mn { display: none !important; }
+      .hero h1 { font-size: 4.5rem; }
+      .hero-description { font-size: 1.25rem; }
+      .section-title { font-size: 3.75rem; }
+      .gen-grid { grid-template-columns: repeat(3, 1fr); }
+      .about h2 { font-size: 3rem; }
+      .brand-box img { height: 3rem; }
+      .brand-box.brand-lg img { height: 5rem; }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+      .cta h2 { font-size: 3.75rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero h1 { font-size: 6rem; }
+      .about-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="header-logo">
+        <img src="https://gilteclocacoes.com.br/wp-content/uploads/2025/08/logo-prioncipal-giltec.webp" alt="Giltech Locações">
+      </a>
+
+      <nav class="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#geradores">Geradores</a>
+        <a href="#vantagens">Vantagens</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="header-cta-text">Orçamento</span>
+        </a>
+        <button class="mob-btn" id="gl-mob-btn" aria-label="Menu">
+          <svg id="gl-icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg id="gl-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mob-mn" id="gl-mob-menu">
+      <div class="container">
+        <a href="#sobre">Sobre</a>
+        <a href="#geradores">Geradores</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="mob-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Solicitar Orçamento
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://gilteclocacoes.com.br/wp-content/uploads/2026/02/img-hero-giltec.jpg" alt="Gerador industrial em canteiro de obras">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-inner">
+        <span class="hero-badge">15 anos de experiência</span>
+        <h1>Locação de <span>Geradores</span> para sua Obra</h1>
+        <p class="hero-description">Geradores de pequeno, médio e grande porte com entrega rápida, suporte técnico e os melhores preços do Rio de Janeiro.</p>
+        <div class="hero-buttons">
+          <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Solicitar Orçamento
+          </a>
+          <a href="#geradores" class="btn btn-lg btn-outline-light">Nossos Geradores</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generators Section -->
+  <section class="generators" id="geradores">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Nossos Geradores</span>
+        <h2 class="section-title">Potência para <span>Qualquer Obra</span></h2>
+      </div>
+
+      <div class="gen-grid">
+        <!-- Pequeno Porte -->
+        <div class="gen-card">
+          <h3>Pequeno Porte</h3>
+          <div class="kva-tags">
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 3,5 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 5 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 7 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 8 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 10 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 15 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 20 kVA</span>
+          </div>
+          <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="btn btn-block btn-primary">Solicitar Orçamento</a>
+        </div>
+
+        <!-- Médio Porte -->
+        <div class="gen-card">
+          <h3>Médio Porte</h3>
+          <div class="kva-tags">
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 25 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 30 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 40 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 60 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 75 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 80 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 100 kVA</span>
+          </div>
+          <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="btn btn-block btn-primary">Solicitar Orçamento</a>
+        </div>
+
+        <!-- Grande Porte -->
+        <div class="gen-card">
+          <h3>Grande Porte</h3>
+          <div class="kva-tags">
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 115 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 135 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 150 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 170 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 180 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 260 kVA</span>
+            <span class="kva-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> 350 kVA</span>
+          </div>
+          <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="btn btn-block btn-primary">Solicitar Orçamento</a>
+        </div>
+      </div>
+
+      <!-- Brands -->
+      <div class="brands-section">
+        <span class="section-subtitle">Marcas que trabalhamos</span>
+        <div class="brands-row">
+          <div class="brand-box brand-lg"><img src="https://gilteclocacoes.com.br/wp-content/uploads/2026/02/logo-toyama-2.png" alt="Toyama"></div>
+          <div class="brand-box"><img src="https://gilteclocacoes.com.br/wp-content/uploads/2026/02/logo-buffalo.png" alt="Buffalo"></div>
+          <div class="brand-box"><img src="https://gilteclocacoes.com.br/wp-content/uploads/2026/02/logo-stemac.webp" alt="Stemac"></div>
+          <div class="brand-box"><img src="https://gilteclocacoes.com.br/wp-content/uploads/2026/02/logo-mwm.png" alt="MWM"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-subtitle">Sobre a Giltech</span>
+          <h2>Referência em Locação de Geradores no RJ</h2>
+          <p>A <strong>Giltech Locações</strong> é uma empresa com 15 anos de experiência no mercado, especializada em locação de equipamentos para construção civil.</p>
+          <p>Atuamos com uma ampla variedade de geradores, desde pequeno, médio até grande porte, atendendo obras residenciais, comerciais e industriais com agilidade, segurança e suporte técnico qualificado.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+            <p class="stat-val">15+</p>
+            <p class="stat-lbl">Anos de Mercado</p>
+          </div>
+          <div class="stat-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <p class="stat-val">100%</p>
+            <p class="stat-lbl">Segurança</p>
+          </div>
+          <div class="stat-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p class="stat-val">24h</p>
+            <p class="stat-lbl">Suporte Técnico</p>
+          </div>
+          <div class="stat-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <p class="stat-val">500+</p>
+            <p class="stat-lbl">Obras Atendidas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits" id="vantagens">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Por que a Giltech?</span>
+        <h2 class="section-title">Vantagens que Fazem a Diferença</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </div>
+          <div>
+            <h3>Entrega Rápida</h3>
+            <p>Logística ágil para atender sua obra no menor tempo possível.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+          </div>
+          <div>
+            <h3>Suporte 24h</h3>
+            <p>Equipe técnica disponível para garantir a operação contínua.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h3>Melhor Custo-Benefício</h3>
+            <p>Preços competitivos sem abrir mão da qualidade.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Equipamentos Revisados</h3>
+            <p>Todos os geradores passam por manutenção preventiva rigorosa.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+          </div>
+          <div>
+            <h3>Flexibilidade</h3>
+            <p>Locação por dia, semana ou mês. Adaptamos ao seu projeto.</p>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Instalação Inclusa</h3>
+            <p>Equipe técnica para instalação e orientação no local.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Precisa de um Gerador?</h2>
+      <p class="cta-description">Fale agora com um especialista e receba seu orçamento sem compromisso. Atendemos todo o Rio de Janeiro.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-dark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a href="tel:+5521967180326" class="btn btn-lg btn-outline-dark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (21) 96718-0326
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="https://gilteclocacoes.com.br/wp-content/uploads/2025/08/logo-prioncipal-giltec.webp" alt="Giltech Locações">
+          </div>
+          <p class="footer-desc">Especialistas em locação de geradores e equipamentos para construção civil há mais de 15 anos.</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <div class="footer-contact">
+            <a href="tel:+5521967180326" class="footer-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              (21) 96718-0326
+            </a>
+            <a href="https://wa.me/5521967180326?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!%20%5BPor%20favor%2C%20enviar%20essa%20mensagem%5D" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              WhatsApp
+            </a>
+            <a href="https://www.instagram.com/loja_giltec/?hl=am-et" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              @loja_giltec
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Endereço</h4>
+          <a href="https://maps.google.com/?q=R+Jos%C3%A9+Higino+quadra+80+lote+20+Imbari%C3%AA+Duque+de+Caxias+RJ" target="_blank" rel="noopener noreferrer" class="footer-addr">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            R. José Higino, Quadra 80, Lote 20 — Imbariê, Duque de Caxias – RJ
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <script>document.write(new Date().getFullYear())</script> Giltech Locações. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+  (function() {
+    var btn = document.getElementById('gl-mob-btn');
+    var menu = document.getElementById('gl-mob-menu');
+    var iconMenu = document.getElementById('gl-icon-menu');
+    var iconClose = document.getElementById('gl-icon-close');
+
+    if (btn && menu) {
+      btn.addEventListener('click', function() {
+        var isOpen = menu.classList.contains('open');
+        if (isOpen) {
+          menu.classList.remove('open');
+          iconMenu.style.display = 'inline-block';
+          iconClose.style.display = 'none';
+        } else {
+          menu.classList.add('open');
+          iconMenu.style.display = 'none';
+          iconClose.style.display = 'inline-block';
+        }
+      });
+
+      var links = menu.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function() {
+          menu.classList.remove('open');
+          iconMenu.style.display = 'inline-block';
+          iconClose.style.display = 'none';
+        });
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
